@@ -103,7 +103,11 @@ body { background: var(--bg); color: var(--ink); font-family: var(--font); font-
   .nav-center, .head-cta { display: none; }
   .site-head .menu-btn { display: inline-flex; }
   .site-head .head-row { min-height: 64px; }
-  .site-head .nav { top: 64px; right: 16px; }
+  /* Phones: the menu spans the full width, over a blurred, dimmed page */
+  .site-head .nav {
+    top: 64px; left: 0; right: 0; width: auto; padding: 8px 22px 22px; border-left: 0; border-right: 0;
+    border-radius: 0 0 24px 24px; background: var(--black); box-shadow: 0 24px 50px rgba(0,0,0,.35);
+  }
 }
 
 /* ---------- Ticker: Cerdas · Unik · Kreatif on orange ---------- */
@@ -1084,3 +1088,13 @@ section.s.services, section.s.work, section.s.contact, section.s.about { display
 .pkg-terms-note a { color: var(--orange); }
 @media (max-width: 600px) { .pkg-picks { grid-template-columns: 1fr; } }
 
+
+/* Phone menu: the page behind it is dimmed and blurred (a layer just under the header) */
+.menu-scrim {
+  position: fixed; inset: 0; z-index: 29; background: rgba(12,12,12,.38);
+  -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px);
+  opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s;
+}
+.menu-scrim.is-on { opacity: 1; visibility: visible; }
+.site-head.menu-open { background: var(--black); border-bottom-color: var(--line); }
+@media (min-width: 961px) { .menu-scrim { display: none; } }

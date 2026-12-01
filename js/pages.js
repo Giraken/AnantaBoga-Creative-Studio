@@ -17,7 +17,15 @@
     menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     nav.classList.toggle('is-open', open);
     head.classList.toggle('menu-open', open);
+    scrim.classList.toggle('is-on', open);
   };
+  // Everything behind the open phone menu is dimmed and blurred by a layer under the header;
+  // tapping it closes the menu
+  const scrim = document.createElement('div');
+  scrim.className = 'menu-scrim';
+  scrim.setAttribute('aria-hidden', 'true');
+  document.body.append(scrim);
+  scrim.addEventListener('click', () => setMenu(false));
   menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
   nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });

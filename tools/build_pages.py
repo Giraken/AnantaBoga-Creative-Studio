@@ -16,7 +16,7 @@ import re
 import shutil
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-V = '20261203f'  # cache-busting version for css/js on the generated pages
+V = '20261203h'  # cache-busting version for css/js on the generated pages
 
 works = json.loads((ROOT / 'data/works.json').read_text(encoding='utf-8'))
 team = json.loads((ROOT / 'data/team.json').read_text(encoding='utf-8'))['members']
