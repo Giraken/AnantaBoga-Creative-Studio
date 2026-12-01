@@ -720,7 +720,7 @@ section.s.services, section.s.work, section.s.contact, section.s.about { display
 }
 .cp-form-title { margin: 0; font-size: clamp(30px, 3vw, 46px); font-weight: 800; line-height: 1; letter-spacing: -.05em; }
 .cp-form-note { margin: -6px 0 6px; font-size: 15px; color: var(--mute); }
-.cp-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.cp-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .field { display: flex; flex-direction: column; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
 .field > span, .field legend { padding: 0; font-size: 14px; font-weight: 600; color: var(--cream); }
 .field em { font-style: normal; font-weight: 400; color: var(--mute); }
@@ -733,7 +733,10 @@ section.s.services, section.s.work, section.s.contact, section.s.about { display
 .field input::placeholder, .field textarea::placeholder { color: rgba(251,246,238,.38); }
 .field input:hover, .field textarea:hover { border-color: rgba(251,246,238,.32); }
 .field input:focus, .field textarea:focus { outline: none; border-color: var(--orange); background: #1b1b1b; box-shadow: 0 0 0 3px rgba(255,152,0,.22); }
-.field input[type="date"] { color-scheme: dark; }
+/* Date: phones (iOS Safari especially) give the date box a fixed width of its own; let it fit the column */
+.field input[type="date"] { color-scheme: dark; display: block; min-width: 0; max-width: 100%; -webkit-appearance: none; appearance: none; text-align: left; }
+.field input[type="date"]::-webkit-date-and-time-value { text-align: left; }
+.field input { min-width: 0; max-width: 100%; }
 .field.is-bad input, .field.is-bad textarea { border-color: #FF6B5A; }
 .field.is-bad > span::after { content: " (needed)"; font-weight: 400; color: #FF8A7A; }
 .cp-kinds legend { margin-bottom: 10px; }
@@ -769,6 +772,14 @@ section.s.services, section.s.work, section.s.contact, section.s.about { display
 .page-contact .sign-off { margin-top: 0; }
 @media (max-width: 960px) {
   .cp-grid { grid-template-columns: 1fr; }
+  /* One column: the line and "Don't be shy" first, then the form, then the studio's details */
+  .cp-intro { display: contents; }
+  .cp-title { order: 1; }
+  .cp-lede { order: 2; margin-bottom: 8px; }
+  .cp-form { order: 3; }
+  .cp-facts { order: 4; margin-top: 10px; }
+  .cp-follow { order: 5; }
+  .cp-clients { order: 6; }
   .contact-cta { margin-left: 0; }
 }
 @media (max-width: 600px) {
