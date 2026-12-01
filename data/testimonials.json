@@ -1,0 +1,26 @@
+{
+  "_note": "Events the studio has documented, in the studio's own words (from the portfolio sheets). 'film' is a slug from data/works.json or \"\"; 'link' is an optional [label, url]. Run: python tools/build_pages.py",
+  "quotes": [
+    {
+      "quote": "We were trusted to make the after movie for this event. Altogether it reached around 2,000 accounts on Instagram, and the client responded well to how we explored the event and the look of the footage.",
+      "name": "Rock Gunung Vol. 2",
+      "role": "After movie",
+      "film": "rock-gunung",
+      "link": ["@rockgunung on Instagram", "https://www.instagram.com/rockgunung"]
+    },
+    {
+      "quote": "We handled all the documentation for this event: photos, the after movie and a record of the whole show. The record was cut into several videos for the Ginaris Art Indonesia YouTube channel.",
+      "name": "Uji Tari Jilid VII, Ginaris",
+      "role": "Photos, after movie and full record",
+      "film": "ginaris-7",
+      "link": []
+    },
+    {
+      "quote": "Batu Adventure has trusted us with the documentation of their tours several times, mostly photography. Some of the results are on their Instagram and ours.",
+      "name": "Batu Adventure",
+      "role": "Tour photography",
+      "film": "",
+      "link": ["@batuadventurecom on Instagram", "https://www.instagram.com/batuadventurecom"]
+    }
+  ]
+}

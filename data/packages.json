@@ -1,0 +1,68 @@
+{
+  "_note": "From the studio's 'Layanan yang didapat' and 'Syarat & Ketentuan' sheets. Edit, then run: python tools/build_pages.py",
+  "packages": [
+    {
+      "id": "photo",
+      "tab": "Photo",
+      "lede": "Photo coverage of your event, edited and delivered on Google Drive.",
+      "service": "Photo production",
+      "items": [
+        "<b>50 edited photos</b> on Google Drive",
+        "Curated <b>RAW photos</b> on Google Drive",
+        "<b>1 photographer</b> and <b>1 camera assistant</b>",
+        "First draft <b>5 days</b> after the event",
+        "<b>1 revision</b>"
+      ],
+      "price": "Rp1.100.000",
+      "extras": [
+        ["Printed magazine", "Rp400.000"],
+        ["Social media design", "Rp250.000"]
+      ]
+    },
+    {
+      "id": "aftermovie",
+      "tab": "After Movie",
+      "lede": "A 5 to 7 minute film of your event, plus a one-minute vertical cut for social media.",
+      "service": "Aftermovie",
+      "items": [
+        "Video length <b>5–7 minutes</b>",
+        "<b>Full HD 1080p</b>",
+        "<b>2 camera operators</b> and <b>1 camera assistant</b>",
+        "First draft <b>5 days</b> after the event",
+        "<b>2 minor</b> revisions and <b>1 major</b> revision",
+        "<b>1-minute</b> vertical video"
+      ],
+      "price": "Rp2.000.000",
+      "extras": [
+        ["Drone", "Rp500.000"]
+      ]
+    },
+    {
+      "id": "record",
+      "tab": "Full Record",
+      "lede": "The whole show recorded on three cameras and cut live with a switcher.",
+      "service": "Full event record",
+      "items": [
+        "Coverage of <b>2–4 hours</b>",
+        "<b>3 cameras</b> (Sony HXR-NX100)",
+        "<b>3 camera operators</b> and <b>1 graphics operator</b>",
+        "<b>Laptop operator</b>",
+        "<b>FeelWorld L2</b> switcher"
+      ],
+      "price": "Rp2.600.000",
+      "extras": [
+        ["Live streaming", "Rp1.300.000"]
+      ]
+    }
+  ],
+  "terms": [
+    "A <b>50% down payment</b> is required once we agree on the project.",
+    "The balance is due <b>by the day of the event</b> at the latest.",
+    "If the project is cancelled, a <b>cancellation fee of 75%</b> of the down payment applies.",
+    "Editing takes <b>5 working days</b> after the event.",
+    "Video revisions come in two kinds. <b>Major:</b> the music, the flow of the story and the length of the video. <b>Minor:</b> graphics and colour grading. Which kind a revision is can be flexible, depending on what the client asks for.",
+    "Files are delivered on <b>Google Drive</b>.",
+    "The Google Drive link is <b>deleted 2 weeks</b> after the final files are uploaded.",
+    "<b>Prices are negotiable</b> and may change at any time."
+  ]
+}

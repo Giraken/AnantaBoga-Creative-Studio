@@ -104,6 +104,52 @@
   player.addEventListener('click', e => { if (e.target === player) closePlayer(); });
   player.addEventListener('close', () => { frame.innerHTML = ''; opener?.focus(); });
 
+  // ---- Navbar: the link for the section on screen keeps its orange underline ----
+  // (About also covers the ticker and Culture after it; Packages covers the field notes.)
+  const navLinks = [...document.querySelectorAll('.nav-center a[href^="#"]')]
+    .map(a => ({ a, el: document.getElementById(a.getAttribute('href').slice(1)) }))
+    .filter(x => x.el);
+  if (navLinks.length) {
+    let lit = null, ticking = false;
+    const spy = () => {
+      ticking = false;
+      const line = (head?.offsetHeight || 0) + window.innerHeight * 0.3;
+      let on = navLinks[0];
+      navLinks.forEach(x => { if (x.el.getBoundingClientRect().top <= line) on = x; });
+      // at the very bottom of the page, Contact is the one in view
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) on = navLinks[navLinks.length - 1];
+      if (on === lit) return;
+      lit?.a.removeAttribute('aria-current');
+      on.a.setAttribute('aria-current', 'location');
+      lit = on;
+    };
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
+    window.addEventListener('load', spy);
+    window.addEventListener('resize', spy);
+    spy();
+  }
+
+  // ---- Team: the drifting portraits can be paused ----
+  const drift = document.querySelector('.drift');
+  drift?.querySelector('.drift-pause').addEventListener('click', e => {
+    const paused = drift.classList.toggle('is-paused');
+    e.currentTarget.setAttribute('aria-pressed', String(paused));
+    e.currentTarget.querySelector('.drift-pause-label').textContent = paused ? 'Play' : 'Pause';
+  });
+
+  // ---- Packages: "P.S. Terms and conditions apply" opens the terms ----
+  const terms = document.getElementById('terms');
+  if (terms) {
+    let termsOpener = null;
+    document.querySelectorAll('[data-open-terms]').forEach(b => b.addEventListener('click', () => {
+      termsOpener = b;
+      terms.showModal();
+    }));
+    terms.querySelector('.terms-close').addEventListener('click', () => terms.close());
+    terms.addEventListener('click', e => { if (e.target === terms) terms.close(); });
+    terms.addEventListener('close', () => termsOpener?.focus());
+  }
+
 })();
 
 // In-page links (nav, buttons, footer) scroll smoothly without putting #section in the address bar

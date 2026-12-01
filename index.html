@@ -13,16 +13,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261128d">
-  <link rel="stylesheet" href="css/hero.css?v=20261128d">
-  <link rel="stylesheet" href="css/site.css?v=20261128d">
+  <link rel="stylesheet" href="css/style.css?v=20261203e">
+  <link rel="stylesheet" href="css/hero.css?v=20261203e">
+  <link rel="stylesheet" href="css/site.css?v=20261203e">
   <script>
     // A refresh always starts at the top of a clean URL (no #section), so the hero and the pinned
-    // sections are measured from the top and the dragon is always there
+    // sections are measured from the top. A link from another page (work/, our-team/) to #section
+    // still lands on that section, once the page has been measured.
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    var navEntry = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+    var jumpTo = location.hash && (!navEntry || navEntry.type === 'navigate') ? location.hash.slice(1) : '';
     if (location.hash) history.replaceState(null, '', location.pathname + location.search);
     addEventListener('DOMContentLoaded', () => scrollTo(0, 0));
-    addEventListener('load', () => scrollTo(0, 0));
+    addEventListener('load', () => {
+      scrollTo(0, 0);
+      var t = jumpTo && document.getElementById(jumpTo);
+      if (t) setTimeout(() => scrollTo(0, t.getBoundingClientRect().top + scrollY), 150);
+    });
   </script>
 </head>
 <body>
@@ -36,19 +43,20 @@
         <span class="brand-text"><b>Anantaboga</b><span>Creative Studio</span></span>
       </a>
       <nav class="nav-center" aria-label="Main">
-        <a href="#about">About</a><a href="#culture">Culture</a><a href="#work">Work</a><a href="#pricing">Packages</a><a href="#contact">Contact</a>
+        <a href="#top">Home</a><a href="#about">About</a><a href="#work">Work</a><a href="#pricing">Packages</a><a href="#team">Team</a><a href="#contact">Contact</a>
       </nav>
       <p class="head-clock mono" aria-label="Local time in Kota Batu"><span data-clock>--:--</span> WIB</p>
-      <a class="pill head-cta" href="#contact"><span>Start a project</span></a>
+      <a class="pill head-cta" href="start-a-project/"><span>Start a project</span></a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span></button>
       <nav class="nav" id="nav" aria-label="Menu">
         <a href="#top">Home</a>
         <a href="#about">About</a>
-        <a href="#culture">Culture</a>
+        
         <a href="#work">Work</a>
         <a href="#pricing">Packages</a>
+        <a href="#team">Team</a>
         <a href="#contact">Contact</a>
-        <a class="btn btn-orange" href="#contact">Start a project</a>
+        <a class="btn btn-orange" href="start-a-project/">Start a project</a>
       </nav>
     </div>
   </header>
@@ -62,7 +70,7 @@
             <div class="svc-shots" aria-hidden="true"><img src="image/work/batu-culture-festival.webp" alt="" class="shot"><img src="image/work/rock-gunung.webp" alt="" class="shot"><img src="image/work/first-resources.webp" alt="" class="shot"><img src="image/work/grebeg-ketupat.webp" alt="" class="shot"><img src="image/work/ilm-olahan.webp" alt="" class="shot"><img src="image/work/dolan-jaran.webp" alt="" class="shot"><img src="image/work/pujon-adventure.webp" alt="" class="shot"><img src="image/work/smpn2-tasyakuran.webp" alt="" class="shot"><img src="image/work/kemendagri.webp" alt="" class="shot"></div>
             <div class="svc-copy">
               <p class="fly-lede">We are a self-proclaimed generalist creative studio.</p>
-              <a class="btn btn-orange fly-cta" href="#contact">Start a Project</a>
+              <a class="btn btn-orange fly-cta" href="#pricing">Start a Project</a>
             </div>
           </div>
         </div>
@@ -139,6 +147,7 @@
                 <h3>Aftermovies</h3>
                 <p>Festivals, carnivals, ceremonies and company events, cut into a film your guests will share.</p>
                 <ul class="chips"><li>Multi-camera</li><li>Drone</li><li>Highlight edit</li></ul>
+                <a class="pill acc-go" href="work/batu-culture-festival/"><span>View project</span><span class="acc-go-arrow" aria-hidden="true">&rarr;</span></a>
               </div>
             </div>
           </article>
@@ -150,6 +159,7 @@
                 <h3>Company Profiles</h3>
                 <p>Who you are, what you do and the people behind it, filmed on site for websites, events and pitches.</p>
                 <ul class="chips"><li>Interviews</li><li>Scriptwriting</li><li>B-roll</li></ul>
+                <a class="pill acc-go" href="work/united-tractors/"><span>View project</span><span class="acc-go-arrow" aria-hidden="true">&rarr;</span></a>
               </div>
             </div>
           </article>
@@ -161,6 +171,7 @@
                 <h3>Documentaries</h3>
                 <p>Longer stories about a community, a group or a milestone, told through the people who lived it.</p>
                 <ul class="chips"><li>Research</li><li>Story structure</li><li>Colour grade</li></ul>
+                <a class="pill acc-go" href="work/pujon-adventure/"><span>View project</span><span class="acc-go-arrow" aria-hidden="true">&rarr;</span></a>
               </div>
             </div>
           </article>
@@ -172,6 +183,7 @@
                 <h3>Public Service Ads</h3>
                 <p>Short, clear films for government programmes and campaigns, made to be understood in one watch.</p>
                 <ul class="chips"><li>Concept</li><li>Voice-over</li><li>Subtitles</li></ul>
+                <a class="pill acc-go" href="work/ilm-kerajinan/"><span>View project</span><span class="acc-go-arrow" aria-hidden="true">&rarr;</span></a>
               </div>
             </div>
           </article>
@@ -183,245 +195,12 @@
                 <h3>School Films</h3>
                 <p>Class videos, ceremonies and art shows, so every student has the year on film.</p>
                 <ul class="chips"><li>Class videos</li><li>Ceremonies</li><li>Stage shows</li></ul>
+                <a class="pill acc-go" href="work/smpn2-pensi/"><span>View project</span><span class="acc-go-arrow" aria-hidden="true">&rarr;</span></a>
               </div>
             </div>
           </article>
         </div>
-        <p class="work-index-cta"><button class="pill" type="button" aria-expanded="false" aria-controls="all-works" data-toggle-works><span>View all works</span></button></p>
-        <div class="all-works" id="all-works" hidden>
-          <h3 class="all-title">All 27 films</h3>
-          <div class="filters" role="group" aria-label="Show films by type">
-            <button type="button" aria-pressed="true" data-filter="all">All films<span class="count">27</span></button><button type="button" aria-pressed="false" data-filter="event">After movies<span class="count">17</span></button><button type="button" aria-pressed="false" data-filter="brand">Company profiles and PSAs<span class="count">5</span></button><button type="button" aria-pressed="false" data-filter="doc">Documentaries and stories<span class="count">2</span></button><button type="button" aria-pressed="false" data-filter="school">School films<span class="count">3</span></button>
-          </div>
-          <div class="work">
-            <ul class="work-list">
-        <li class="film" data-slug="batu-culture-festival" data-type="event" data-drive="1ucEgEdHYjnD_t5-hCEWul9C1fkKDnBLX" data-still="image/work/batu-culture-festival.webp" data-title="Batu Culture Festival “Sesarengan Anggayuh Endah”" data-meta="Kota Batu, After movie, 2025">
-          <button type="button">
-            <img class="film-thumb" src="image/work/batu-culture-festival.webp" alt="" width="1280" height="720" loading="lazy">
-            <span class="film-title">Batu Culture Festival “Sesarengan Anggayuh Endah”</span>
-            <span class="film-meta">Kota Batu, After movie, 2025</span>
-            <span class="film-play" aria-hidden="true"><span class="play"></span></span>
-          </button>
-        </li>
-        <li class="film" data-slug="grebeg-ketupat" data-type="event" data-drive="1CyHQCtSFMrnK-p0HWOhDYPUU-HbPZkl9" data-still="image/work/grebeg-ketupat.webp" data-title="Grebeg Ketupat Syawal 1446 H" data-meta="Kota Wisata Batu, After movie, 2025">
-          <button type="button">
-            <img class="film-thumb" src="image/work/grebeg-ketupat.webp" alt="" width="1280" height="720" loading="lazy">
-            <span class="film-title">Grebeg Ketupat Syawal 1446 H</span>
-            <span class="film-meta">Kota Wisata Batu, After movie, 2025</span>
-            <span class="film-play" aria-hidden="true"><span class="play"></span></span>
-          </button>
-        </li>
-        <li class="film" data-slug="united-tractors" data-type="brand" data-drive="1FLPvHCA3u2iDeh0-LS3Kd7k_uEbEBPdw" data-still="image/work/united-tractors.webp" data-title="United Tractors" data-meta="Company profile">
-          <button type="button">
-            <img class="film-thumb" src="image/work/united-tractors.webp" alt="" width="1280" height="720" loading="lazy">
-            <span class="film-title">United Tractors</span>
-            <span class="film-meta">Company profile</span>
-            <span class="film-play" aria-hidden="true"><span class="play"></span></span>
-          </button>
-        </li>
-        <li class="film" data-slug="kemendagri" data-type="event" data-drive="1vxkYy64lhztsU85ye8koywLxpFRab4tN" data-still="image/work/kemendagri.webp" data-title="Pengembangan Motivasi Desa dan Kelurahan Berprestasi" data-meta="Kemendagri, After movie">
-          <button type="button">
-            <img class="film-thumb" src="image/work/kemendagri.webp" alt="" width="1280" height="720" loading="lazy">
-            <span class="film-title">Pengembangan Motivasi Desa dan Kelurahan Berprestasi</span>
-            <span class="film-meta">Kemendagri, After movie</span>
-            <span class="film-play" aria-hidden="true"><span class="play"></span></span>
-          </button>
-        </li>
-        <li class="film" data-slug="komdigi" data-type="event" data-drive="1QMD1UsUGzqF85onfLENFWWSSAStsxanu" data-still="image/work/komdigi.webp" data-title="Kampanye Anti Judol dan Pinjol Ilegal, Peninjauan Akses Internet BAKTI" data-meta="Komdigi, After movie">
-          <button type="button">
-            <img class="film-thumb" src="image/work/komdigi.webp" alt="" width="1280" height="720" loading="lazy">
-            <span class="film-title">Kampanye Anti Judol dan Pinjol Ilegal, Peninjauan Akses Internet BAKTI</span>
-            <span class="film-meta">Komdigi, After movie</span>
-            <span class="film-play" aria-hidden="true"><span class="play"></span></span>
-          </button>
-        </li>
-        <li class="film" data-slug="first-resources" data-type="event" data-drive="11fYrWr_dGaM7wMF5bN3D9wTQdnw6KhZS" data-still="image/work/first-resources.webp" data-title="Meeting The Winning Mindset “Staying Ahead of the Curve”" data-meta="First Resources, After movie">
-          <button type="button">
-            <img class="film-thumb" src="image/work/first-resources.webp" alt="" width="1280" height="720" loading="lazy">
-            <span class="film-title">Meeting The Winning Mindset “Staying Ahead of the Curve”</span>
-            <span class="film-meta">First Resources, After movie</span>
-            <span class="film-play" aria-hidden="true"><span class="play"></span></span>
-          </button>
-        </li>
-        <li class="film" data-slug="dolan-jaran" data-type="event" data-drive="1jyXEHe9GOe_w37V7FGYVPjgsw9bnA8k2" data-still="image/work/dolan-jaran.webp" data-title="Festival Generasi Ema5, Lomba Tari Dolan Jaran" data-meta="Ginaris Art Indonesia, After movie, 2025">
-          <button type="button">
-            <img class="film-thumb" src="image/work/dolan-jaran.webp" alt="" width="1280" height="720" loading="lazy">
-            <span class="film-title">Festival Generasi Ema5, Lomba Tari Dolan Jaran</span>
-            <span class="film-meta">Ginaris Art Indonesia, After movie, 2025</span>
-            <span class="film-play" aria-hidden="true"><span class="play"></span></span>
-          </button>
-        </li>
-        <li class="film" data-slug="patrol-sidomulyo" data-type="event" data-drive="1uQW2Q2gaK4pH1tlMoNXHzMJDtsm0IhBG" data-still="image/work/patrol-sidomulyo.webp" data-title="Gema Festival Patrol Sidomulyo" data-meta="Sidomulyo, Kota Batu, After movie, 2025">
-          <button type="button">
-            <img class="film-thumb" src="image/work/patrol-sidomulyo.webp" alt="" width="1280" height="720" loading="lazy">
-            <span class="film-title">Gema Festival Patrol Sidomulyo</span>
-            <span class="film-meta">Sidomulyo, Kota Batu, After movie, 2025</span>
-            <span class="film-play" aria-hidden="true"><span class="play"></span></span>
-          </button>
-        </li>
-        <li class="film" data-slug="rock-gunung" data-type="event" data-drive="1oH8mWmZqbQ0yJajtML7SBx1-h1BqTgce" data-still="image/work/rock-gunung.webp" data-title="Rock Gunung #2" data-meta="Kota Batu, After movie">
-          <button type="button">
-            <img class="film-thumb" src="image/work/rock-gunung.webp" alt="" width="1280" height="720" loading="lazy">
-            <span class="film-title">Rock Gunung #2</span>
-            <span class="film-meta">Kota Batu, After movie</span>
-            <span class="film-play" aria-hidden="true"><span class="play"></span></span>
-          </button>
-        </li>
-        <li class="film" data-slug="pujon-adventure" data-type="event" data-drive="1ttU7kiE4uAQOSuxYuCCL1kuNaz3k8SOu" data-still="image/work/pujon-adventure.webp" data-title="Family Gathering at Pujon Adventure" data-meta="PT Surya Citra Sempurna, After movie">
-          <button type="button">
-            <img class="film-thumb" src="image/work/pujon-adventure.webp" alt="" width="1280" height="720" loading="lazy">
-            <span class="film-title">Family Gathering at Pujon Adventure</span>
-            <span class="film-meta">PT Surya Citra Sempurna, After movie</span>
-            <span class="film-play" aria-hidden="true"><span class="play"></span></span>
-          </button>
-        </li>
-        <li class="film" data-slug="ilm-kerajinan" data-type="brand" data-drive="14RWf4wCu5qaAA-NWufyySbGNaiCaEdKd" data-still="image/work/ilm-kerajinan.webp" data-title="Public service ad: local crafts" data-meta="Kominfo, Public service ad">
-          <button type="button">
-            <img class="film-thumb" src="image/work/ilm-kerajinan.webp" alt="" width="1280" height="720" loading="lazy">
-            <span class="film-title">Public service ad: local crafts</span>
-            <span class="film-meta">Kominfo, Public service ad</span>
-            <span class="film-play" aria-hidden="true"><span class="play"></span></span>
-          </button>
-        </li>
-        <li class="film" data-slug="ilm-olahan" data-type="brand" data-drive="14rdn4QaG39kszUzPoO2yGndX1wbFjmAb" data-still="image/work/ilm-olahan.webp" data-title="Public service ad: local food products" data-meta="Kominfo, Public service ad">
-          <button type="button">
-            <img class="film-thumb" src="image/work/ilm-olahan.webp" alt="" width="1280" height="720" loading="lazy">
-            <span class="film-title">Public service ad: local food products</span>
-            <span class="film-meta">Kominfo, Public service ad</span>
-            <span class="film-play" aria-hidden="true"><span class="play"></span></span>
-          </button>
-        </li>
-        <li class="film" data-slug="smpn2-tasyakuran" data-type="school" data-drive="1PQDAkZ8CbheApaNW7XUVD4w3tso4jRUM" data-still="image/work/smpn2-tasyakuran.webp" data-title="Tasyakuran SMPN 02 Batu" data-meta="SMPN 02 Batu, School film, 2025">
-          <button type="button">
-            <img class="film-thumb" src="image/work/smpn2-tasyakuran.webp" alt="" width="1280" height="720" loading="lazy">
-            <span class="film-title">Tasyakuran SMPN 02 Batu</span>
-            <span class="film-meta">SMPN 02 Batu, School film, 2025</span>
-            <span class="film-play" aria-hidden="true"><span class="play"></span></span>
-          </button>
-        </li>
-        <li class="film" data-slug="smpn2-pensi" data-type="school" data-drive="1JOlJCJGZKg0TMQeb_LoOliMc3IxKlvvf" data-still="image/work/smpn2-pensi.webp" data-title="Pensi Hari Baik" data-meta="SMPN 02 Batu, School film">
-          <button type="button">
-            <img class="film-thumb" src="image/work/smpn2-pensi.webp" alt="" width="1280" height="720" loading="lazy">
-            <span class="film-title">Pensi Hari Baik</span>
-            <span class="film-meta">SMPN 02 Batu, School film</span>
-            <span class="film-play" aria-hidden="true"><span class="play"></span></span>
-          </button>
-        </li>
-        <li class="film" data-slug="reog-ponorogo" data-type="event" data-drive="1q4G0lLuN4-gq4MnojayuwDFsjHBs2Ll6" data-still="" data-title="Festival Nasional Reog Ponorogo" data-meta="Group Reog Sapto Tunggul Wulung, Kota Batu, After movie, 2025">
-          <button type="button">
-            <span class="film-thumb is-slate" aria-hidden="true"></span>
-            <span class="film-title">Festival Nasional Reog Ponorogo</span>
-            <span class="film-meta">Group Reog Sapto Tunggul Wulung, Kota Batu, After movie, 2025</span>
-            <span class="film-play" aria-hidden="true"><span class="play"></span></span>
-          </button>
-        </li>
-        <li class="film" data-slug="ginaris-documentary" data-type="doc" data-drive="1-kCwmseet0VbVVOR5Kyir7EhekrImnez" data-still="" data-title="Journey to 5 Years" data-meta="Ginaris Art Indonesia, Documentary">
-          <button type="button">
-            <span class="film-thumb is-slate" aria-hidden="true"></span>
-            <span class="film-title">Journey to 5 Years</span>
-            <span class="film-meta">Ginaris Art Indonesia, Documentary</span>
-            <span class="film-play" aria-hidden="true"><span class="play"></span></span>
-          </button>
-        </li>
-        <li class="film" data-slug="ngarak-banteng" data-type="event" data-drive="13k3n13RPVJT6gR7O8gfym1WRIdBhoxxG" data-still="" data-title="Ngarak Banteng 1 Suro, Empu Supo ke-17" data-meta="Empu Supo, After movie">
-          <button type="button">
-            <span class="film-thumb is-slate" aria-hidden="true"></span>
-            <span class="film-title">Ngarak Banteng 1 Suro, Empu Supo ke-17</span>
-            <span class="film-meta">Empu Supo, After movie</span>
-            <span class="film-play" aria-hidden="true"><span class="play"></span></span>
-          </button>
-        </li>
-        <li class="film" data-slug="bumi-agriraya" data-type="event" data-drive="1isAb0W-HRYjhvkHBOdfLkEzZziplPCCY" data-still="" data-title="Festival Bumi Agriraya Tulungrejo, Carnival" data-meta="Tulungrejo, Kota Batu, After movie">
-          <button type="button">
-            <span class="film-thumb is-slate" aria-hidden="true"></span>
-            <span class="film-title">Festival Bumi Agriraya Tulungrejo, Carnival</span>
-            <span class="film-meta">Tulungrejo, Kota Batu, After movie</span>
-            <span class="film-play" aria-hidden="true"><span class="play"></span></span>
-          </button>
-        </li>
-        <li class="film" data-slug="color-run" data-type="event" data-drive="1o1uFoZVL3rxr_ODibI0bSfaqiNnGWrxy" data-still="" data-title="Color Run Lightfest" data-meta="After movie, 2025">
-          <button type="button">
-            <span class="film-thumb is-slate" aria-hidden="true"></span>
-            <span class="film-title">Color Run Lightfest</span>
-            <span class="film-meta">After movie, 2025</span>
-            <span class="film-play" aria-hidden="true"><span class="play"></span></span>
-          </button>
-        </li>
-        <li class="film" data-slug="bina-pertiwi" data-type="event" data-drive="1YvFqH-Ge6YQMA8Ic7m88NlwcgqKszDUS" data-still="" data-title="Penanaman 2.448 Pohon Alpukat" data-meta="PT Bina Pertiwi, After movie">
-          <button type="button">
-            <span class="film-thumb is-slate" aria-hidden="true"></span>
-            <span class="film-title">Penanaman 2.448 Pohon Alpukat</span>
-            <span class="film-meta">PT Bina Pertiwi, After movie</span>
-            <span class="film-play" aria-hidden="true"><span class="play"></span></span>
-          </button>
-        </li>
-        <li class="film" data-slug="apel-siaga" data-type="event" data-drive="1Ph3LBm_Pber6DN8CGOkeX0fK43jmQD98" data-still="" data-title="Apel Siaga dan Simulasi Tanggap Bencana" data-meta="After movie">
-          <button type="button">
-            <span class="film-thumb is-slate" aria-hidden="true"></span>
-            <span class="film-title">Apel Siaga dan Simulasi Tanggap Bencana</span>
-            <span class="film-meta">After movie</span>
-            <span class="film-play" aria-hidden="true"><span class="play"></span></span>
-          </button>
-        </li>
-        <li class="film" data-slug="ginaris-8" data-type="event" data-drive="11Ah28gaeMfMxtlRLURJ8eRAPIUQwsSmp" data-still="" data-title="Gelar Uji Kompetensi Ginaris Art, Jilid 8" data-meta="Ginaris Art Indonesia, After movie">
-          <button type="button">
-            <span class="film-thumb is-slate" aria-hidden="true"></span>
-            <span class="film-title">Gelar Uji Kompetensi Ginaris Art, Jilid 8</span>
-            <span class="film-meta">Ginaris Art Indonesia, After movie</span>
-            <span class="film-play" aria-hidden="true"><span class="play"></span></span>
-          </button>
-        </li>
-        <li class="film" data-slug="ginaris-7" data-type="event" data-drive="1smopnYUgH3Vl0AnrX2GlrhY3Qpb8DclX" data-still="" data-title="Gelar Uji Kompetensi Ginaris Art, Jilid 7" data-meta="Ginaris Art Indonesia, After movie">
-          <button type="button">
-            <span class="film-thumb is-slate" aria-hidden="true"></span>
-            <span class="film-title">Gelar Uji Kompetensi Ginaris Art, Jilid 7</span>
-            <span class="film-meta">Ginaris Art Indonesia, After movie</span>
-            <span class="film-play" aria-hidden="true"><span class="play"></span></span>
-          </button>
-        </li>
-        <li class="film" data-slug="arjuna-wiwaha" data-type="brand" data-drive="1eRz5UzwxIiCfelNRZaF2bdJ5U03dOTLu" data-still="" data-title="Sendratari Arjuna Wiwaha" data-meta="EJTA Kota Batu, Promotional film, 2023">
-          <button type="button">
-            <span class="film-thumb is-slate" aria-hidden="true"></span>
-            <span class="film-title">Sendratari Arjuna Wiwaha</span>
-            <span class="film-meta">EJTA Kota Batu, Promotional film, 2023</span>
-            <span class="film-play" aria-hidden="true"><span class="play"></span></span>
-          </button>
-        </li>
-        <li class="film" data-slug="omah-wayang" data-type="brand" data-drive="1BxQ9V7vSgKBzgPjxct1fFxM22aaZXM4q" data-still="" data-title="Omah Wayang KML" data-meta="EJTA Kota Batu, Promotional film, 2023">
-          <button type="button">
-            <span class="film-thumb is-slate" aria-hidden="true"></span>
-            <span class="film-title">Omah Wayang KML</span>
-            <span class="film-meta">EJTA Kota Batu, Promotional film, 2023</span>
-            <span class="film-play" aria-hidden="true"><span class="play"></span></span>
-          </button>
-        </li>
-        <li class="film" data-slug="gita-wawan" data-type="doc" data-drive="118Ro5ZI72p8Ynm5ct9nxFpf2wVFiOkrI" data-still="" data-title="Gita and Wawan, a pre-wedding story" data-meta="Pre-wedding film">
-          <button type="button">
-            <span class="film-thumb is-slate" aria-hidden="true"></span>
-            <span class="film-title">Gita and Wawan, a pre-wedding story</span>
-            <span class="film-meta">Pre-wedding film</span>
-            <span class="film-play" aria-hidden="true"><span class="play"></span></span>
-          </button>
-        </li>
-        <li class="film" data-slug="smpn4-angkatan" data-type="school" data-drive="1kMyvCJj1FSDSctKCqK02_og8iSXM9vRi" data-still="" data-title="Video angkatan" data-meta="SMPN 4 Batu, Class video">
-          <button type="button">
-            <span class="film-thumb is-slate" aria-hidden="true"></span>
-            <span class="film-title">Video angkatan</span>
-            <span class="film-meta">SMPN 4 Batu, Class video</span>
-            <span class="film-play" aria-hidden="true"><span class="play"></span></span>
-          </button>
-        </li>
-            </ul>
-            <aside class="monitor" aria-label="Preview">
-              <button class="monitor-frame" type="button">
-                <img src="image/work/batu-culture-festival.webp" alt="Still from Batu Culture Festival “Sesarengan Anggayuh Endah”" width="1280" height="720">
-                <span class="monitor-slate" aria-hidden="true"></span>
-                <span class="monitor-play"><span class="play" aria-hidden="true"></span>Play film</span>
-              </button>
-              <p class="monitor-cap"><b class="monitor-title">Batu Culture Festival “Sesarengan Anggayuh Endah”</b><span class="monitor-meta"></span></p>
-            </aside>
-          </div>
-        </div>
+        <p class="work-index-cta"><a class="pill" href="work/"><span>View all works</span></a></p>
       </div>
     </section>
 
@@ -429,118 +208,156 @@
       <div class="s-wrap">
         <div class="s-top">
           <p class="tag"><span class="tag-no">03</span>Packages:</p>
-          <p class="tag tag-muted">Prices on request</p>
+          <p class="tag tag-muted">Prices in Rupiah</p>
         </div>
         <div class="pkg-intro">
           <h2 class="pkg-heading" id="pricing-title">Find the right package<span class="ast">.</span></h2>
-          <p class="pkg-sub">Photo production, aftermovies and live streaming. Pick a package, tell us the date and the place, and we will send the price.</p>
-          <div class="pkg-switch"><div class="pkg-tabs" role="tablist" aria-label="Package types"><span class="pkg-thumb" aria-hidden="true"></span><button type="button" class="pkg-tab is-active" role="tab" id="tab-graduation" aria-controls="pkg-graduation" aria-selected="true">Photo Production</button><button type="button" class="pkg-tab" role="tab" id="tab-event" aria-controls="pkg-event" aria-selected="false">Aftermovie</button><button type="button" class="pkg-tab" role="tab" id="tab-live" aria-controls="pkg-live" aria-selected="false">Live Streaming</button></div></div>
+          <p class="pkg-sub">Photo, after movie and full event record. Pick a package, tell us the date and the place, and we will confirm the booking.</p>
+          <!-- pkgtabs:start (generated from data/packages.json) -->
+          <div class="pkg-switch"><div class="pkg-tabs" role="tablist" aria-label="Packages"><span class="pkg-thumb" aria-hidden="true"></span><button type="button" class="pkg-tab is-active" role="tab" id="tab-photo" aria-controls="pkg-photo" aria-selected="true">Photo</button><button type="button" class="pkg-tab" role="tab" id="tab-aftermovie" aria-controls="pkg-aftermovie" aria-selected="false">After Movie</button><button type="button" class="pkg-tab" role="tab" id="tab-record" aria-controls="pkg-record" aria-selected="false">Full Record</button></div></div>
+          <!-- pkgtabs:end -->
         </div>
-        <div class="pkg-group" id="pkg-graduation" role="tabpanel" aria-labelledby="tab-graduation">
-          <p class="pkg-lede"><b>Photo Production.</b> Graduation photos (wisuda perseorangan) for one graduate.</p>
-          <div class="plans">
-            <article class="plan">
-              <h3>1 Hour</h3>
-              <p class="plan-lede">A short, focused session on the day.</p>
-              <p class="plan-price"><b data-price="grad-1">On request</b></p>
-              <p class="plan-note">Send us your date for a quote</p>
-              <ul><li>1 hour coverage</li><li>50 digital images</li><li>15 edited images</li><li>Online proof gallery</li><li>Three 4R prints</li></ul>
-              <a class="plan-cta" href="#contact">Ask about 1 Hour</a>
-            </article>
-            <article class="plan is-featured">
-              <p class="plan-flag"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>Most popular</p>
-              <h3>2 Hours</h3>
-              <p class="plan-lede">Time for family, friends and the campus.</p>
-              <p class="plan-price"><b data-price="grad-2">On request</b></p>
-              <p class="plan-note">Send us your date for a quote</p>
-              <ul><li>2 hours coverage</li><li>100 digital images</li><li>30 edited images</li><li>Online proof gallery</li><li>Two 4R or two 10R prints</li></ul>
-              <a class="plan-cta" href="#contact">Ask about 2 Hours</a>
-            </article>
-            <article class="plan">
-              <h3>3 Hours</h3>
-              <p class="plan-lede">The whole day, every image handed over.</p>
-              <p class="plan-price"><b data-price="grad-3">On request</b></p>
-              <p class="plan-note">Send us your date for a quote</p>
-              <ul><li>3 hours coverage</li><li>Full set of digital images</li><li>50 edited images</li><li>Online proof gallery</li><li>Seven 4R or two 10R prints</li></ul>
-              <a class="plan-cta" href="#contact">Ask about 3 Hours</a>
-            </article>
+        <!-- pkgs:start (generated from data/packages.json) -->
+        <div class="pkg-group" id="pkg-photo" role="tabpanel" aria-labelledby="tab-photo">
+          <p class="pkg-lede"><b>Photo.</b> Photo coverage of your event, edited and delivered on Google Drive.</p>
+          <article class="deal">
+            <header class="deal-head">
+              <h3 class="deal-title"><span>What</span> <i>you</i> <span>get.</span></h3>
+            </header>
+            <ul class="deal-grid"><li><span><b>50 edited photos</b> on Google Drive</span></li><li><span>Curated <b>RAW photos</b> on Google Drive</span></li><li><span><b>1 photographer</b> and <b>1 camera assistant</b></span></li><li><span>First draft <b>5 days</b> after the event</span></li><li><span><b>1 revision</b></span></li><li class="deal-blank" aria-hidden="true"></li></ul>
+            <p class="deal-price"><span class="sr-only">Price: </span>Rp1.100.000</p>
+            <div class="deal-extra"><p>Add-ons</p><ul><li><span>Printed magazine</span><b>Rp400.000</b></li><li><span>Social media design</span><b>Rp250.000</b></li></ul></div>
+            <footer class="deal-foot">
+              <a class="deal-cta" href="start-a-project/?package=photo">Book Photo <span aria-hidden="true">&rarr;</span></a>
+              <button class="deal-terms" type="button" data-open-terms><span class="deal-ps">P.S.</span> Terms and conditions apply</button>
+            </footer>
+          </article>
+        </div>
+        <div class="pkg-group" id="pkg-aftermovie" role="tabpanel" aria-labelledby="tab-aftermovie">
+          <p class="pkg-lede"><b>After Movie.</b> A 5 to 7 minute film of your event, plus a one-minute vertical cut for social media.</p>
+          <article class="deal">
+            <header class="deal-head">
+              <h3 class="deal-title"><span>What</span> <i>you</i> <span>get.</span></h3>
+            </header>
+            <ul class="deal-grid"><li><span>Video length <b>5–7 minutes</b></span></li><li><span><b>Full HD 1080p</b></span></li><li><span><b>2 camera operators</b> and <b>1 camera assistant</b></span></li><li><span>First draft <b>5 days</b> after the event</span></li><li><span><b>2 minor</b> revisions and <b>1 major</b> revision</span></li><li><span><b>1-minute</b> vertical video</span></li></ul>
+            <p class="deal-price"><span class="sr-only">Price: </span>Rp2.000.000</p>
+            <div class="deal-extra"><p>Add-ons</p><ul><li><span>Drone</span><b>Rp500.000</b></li></ul></div>
+            <footer class="deal-foot">
+              <a class="deal-cta" href="start-a-project/?package=aftermovie">Book After Movie <span aria-hidden="true">&rarr;</span></a>
+              <button class="deal-terms" type="button" data-open-terms><span class="deal-ps">P.S.</span> Terms and conditions apply</button>
+            </footer>
+          </article>
+        </div>
+        <div class="pkg-group" id="pkg-record" role="tabpanel" aria-labelledby="tab-record">
+          <p class="pkg-lede"><b>Full Record.</b> The whole show recorded on three cameras and cut live with a switcher.</p>
+          <article class="deal">
+            <header class="deal-head">
+              <h3 class="deal-title"><span>What</span> <i>you</i> <span>get.</span></h3>
+            </header>
+            <ul class="deal-grid"><li><span>Coverage of <b>2–4 hours</b></span></li><li><span><b>3 cameras</b> (Sony HXR-NX100)</span></li><li><span><b>3 camera operators</b> and <b>1 graphics operator</b></span></li><li><span><b>Laptop operator</b></span></li><li><span><b>FeelWorld L2</b> switcher</span></li><li class="deal-blank" aria-hidden="true"></li></ul>
+            <p class="deal-price"><span class="sr-only">Price: </span>Rp2.600.000</p>
+            <div class="deal-extra"><p>Add-ons</p><ul><li><span>Live streaming</span><b>Rp1.300.000</b></li></ul></div>
+            <footer class="deal-foot">
+              <a class="deal-cta" href="start-a-project/?package=record">Book Full Record <span aria-hidden="true">&rarr;</span></a>
+              <button class="deal-terms" type="button" data-open-terms><span class="deal-ps">P.S.</span> Terms and conditions apply</button>
+            </footer>
+          </article>
+        </div>
+        <!-- pkgs:end -->
+      </div>
+    </section>
+
+    <!-- quotes:start (generated by tools/build_pages.py from data/testimonials.json) -->
+    <section class="s quotes-sec on-cream" aria-labelledby="quotes-title">
+      <div class="s-wrap">
+        <div class="quotes">
+          <div class="quotes-head">
+            <p class="tag">From the field:</p>
+            <h3 class="quotes-title" id="quotes-title">Events we have documented<span class="ast">.</span></h3>
           </div>
-        </div>
-        <div class="pkg-group" id="pkg-event" role="tabpanel" aria-labelledby="tab-event">
-          <p class="pkg-lede"><b>Aftermovie.</b> Photo and video of your event, cut into a film: festivals, ceremonies and company events.</p>
-          <div class="plans">
-            <article class="plan">
-              <h3>Bronze</h3>
-              <p class="plan-lede">For a short event with one of each crew.</p>
-              <p class="plan-price"><b data-price="event-bronze">On request</b></p>
-              <p class="plan-note">Send us your date for a quote</p>
-              <ul><li>2&ndash;3 hour event</li><li>1 videographer</li><li>1 photographer</li><li>100 photos online</li><li>50 edited photos</li><li>1&ndash;3 minute video</li></ul>
-              <a class="plan-cta" href="#contact">Ask about Bronze</a>
-            </article>
-            <article class="plan is-featured">
-              <p class="plan-flag"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>Most popular</p>
-              <h3>Silver</h3>
-              <p class="plan-lede">Two cameras on video for a fuller film.</p>
-              <p class="plan-price"><b data-price="event-silver">On request</b></p>
-              <p class="plan-note">Send us your date for a quote</p>
-              <ul><li>3&ndash;4 hour event</li><li>2 videographers</li><li>1 photographer</li><li>150 photos online</li><li>75 edited photos</li><li>2&ndash;3 minute video</li></ul>
-              <a class="plan-cta" href="#contact">Ask about Silver</a>
-            </article>
-            <article class="plan">
-              <h3>Gold</h3>
-              <p class="plan-lede">Every photo, the most edits and the longest film.</p>
-              <p class="plan-price"><b data-price="event-gold">On request</b></p>
-              <p class="plan-note">Send us your date for a quote</p>
-              <ul><li>3&ndash;4 hour event</li><li>2 videographers</li><li>1 photographer</li><li>Unlimited photos online</li><li>100 edited photos</li><li>3&ndash;5 minute video</li></ul>
-              <a class="plan-cta" href="#contact">Ask about Gold</a>
-            </article>
-          </div>
-        </div>
-        <div class="pkg-group" id="pkg-live" role="tabpanel" aria-labelledby="tab-live">
-          <p class="pkg-lede"><b>Live Streaming.</b> Stream your event live, in 1080p.</p>
-          <div class="plans">
-            <article class="plan">
-              <h3>Bronze</h3>
-              <p class="plan-lede">One camera for talks and simple stages.</p>
-              <p class="plan-price"><b data-price="live-bronze">On request</b></p>
-              <p class="plan-note">Send us your date for a quote</p>
-              <ul><li>2 hour event</li><li>1080p quality</li><li>1 camera</li></ul>
-              <a class="plan-cta" href="#contact">Ask about Bronze</a>
-            </article>
-            <article class="plan is-featured">
-              <p class="plan-flag"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>Most popular</p>
-              <h3>Silver</h3>
-              <p class="plan-lede">Two angles to cut between.</p>
-              <p class="plan-price"><b data-price="live-silver">On request</b></p>
-              <p class="plan-note">Send us your date for a quote</p>
-              <ul><li>2&ndash;3 hour event</li><li>1080p quality</li><li>2 cameras</li></ul>
-              <a class="plan-cta" href="#contact">Ask about Silver</a>
-            </article>
-            <article class="plan">
-              <h3>Gold</h3>
-              <p class="plan-lede">Three cameras for the full show.</p>
-              <p class="plan-price"><b data-price="live-gold">On request</b></p>
-              <p class="plan-note">Send us your date for a quote</p>
-              <ul><li>4 hour event</li><li>1080p quality</li><li>3 cameras</li></ul>
-              <a class="plan-cta" href="#contact">Ask about Gold</a>
-            </article>
+          <div class="quote-row">
+          <figure class="quote-card">
+            <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+            <blockquote><p>We were trusted to make the after movie for this event. Altogether it reached around 2,000 accounts on Instagram, and the client responded well to how we explored the event and the look of the footage.</p></blockquote>
+            <figcaption>
+              <span class="quote-avatar" aria-hidden="true">RG</span>
+              <span class="quote-who"><b>Rock Gunung Vol. 2</b><span>After movie</span></span>
+            </figcaption>
+            <a class="quote-film" href="work/rock-gunung/"><span>Watch the film</span><b>Rock Gunung #2</b><span aria-hidden="true">&rarr;</span></a><a class="quote-ig" href="https://www.instagram.com/rockgunung" target="_blank" rel="noopener">@rockgunung on Instagram &nearr;</a>
+          </figure>
+          <figure class="quote-card">
+            <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+            <blockquote><p>We handled all the documentation for this event: photos, the after movie and a record of the whole show. The record was cut into several videos for the Ginaris Art Indonesia YouTube channel.</p></blockquote>
+            <figcaption>
+              <span class="quote-avatar" aria-hidden="true">UT</span>
+              <span class="quote-who"><b>Uji Tari Jilid VII, Ginaris</b><span>Photos, after movie and full record</span></span>
+            </figcaption>
+            <a class="quote-film" href="work/ginaris-7/"><span>Watch the film</span><b>Gelar Uji Kompetensi Ginaris Art, Jilid 7</b><span aria-hidden="true">&rarr;</span></a>
+          </figure>
+          <figure class="quote-card">
+            <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+            <blockquote><p>Batu Adventure has trusted us with the documentation of their tours several times, mostly photography. Some of the results are on their Instagram and ours.</p></blockquote>
+            <figcaption>
+              <span class="quote-avatar" aria-hidden="true">BA</span>
+              <span class="quote-who"><b>Batu Adventure</b><span>Tour photography</span></span>
+            </figcaption>
+            <a class="quote-film" href="https://www.instagram.com/batuadventurecom" target="_blank" rel="noopener"><span>See it on</span><b>@batuadventurecom on Instagram</b><span aria-hidden="true">&nearr;</span></a>
+          </figure>
           </div>
         </div>
       </div>
     </section>
+    <!-- quotes:end -->
+
+    <!-- team:start (generated by tools/build_pages.py from data/team.json) -->
+    <section class="s team-crew" id="team" aria-labelledby="team-title">
+      <div class="s-wrap">
+        <div class="s-top">
+          <p class="tag"><span class="tag-no">04</span>Team:</p>
+          <p class="tag tag-muted">The people behind the camera</p>
+        </div>
+        <div class="crew-split">
+          <div class="crew-copy">
+            <h2 class="crew-head" id="team-title">Meet the crew<span class="ast">.</span></h2>
+            <p class="crew-lede">6 people from Kota Batu who plan, film and edit every project themselves, from the first call to the final cut.</p>
+            <p class="crew-names">Mbah Azka, Cak Ji, Mas Ali, Pak Yeng, Dek Yuli and Om Nopal.</p>
+            <a class="pill crew-cta" href="our-team/"><span>Meet the whole team</span><span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <figure class="about-shot crew-shot">
+            <img src="image/team/crew-photo.webp" alt="Four of the Anantaboga crew with a red car, in their studio lanyards" width="992" height="1082" loading="lazy">
+            <figcaption class="crew-sticker" aria-hidden="true"><svg class="crew-sticker-eye" viewBox="0 0 382 238" focusable="false"><use href="#eye"/></svg>Halo CS!</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <!-- team:end -->
 
     <section class="s contact on-orange" id="contact" aria-labelledby="contact-title">
       <div class="s-wrap">
         <div class="s-top">
-          <p class="tag"><span class="tag-no">04</span>Contact:</p>
+          <p class="tag"><span class="tag-no">05</span>Contact:</p>
           <p class="tag tag-muted">Available for projects</p>
         </div>
-        <h2 class="contact-title" id="contact-title"><span>Ojo sungkan-</span><span>sungkan.</span></h2>
+        <div class="contact-head">
+          <h2 class="contact-title" id="contact-title"><span>Ojo sungkan-</span><span>sungkan.</span></h2>
+          <a class="contact-badge" href="start-a-project/">
+            <svg class="badge-ring" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+              <defs><path id="badge-path" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs>
+              <text><textPath href="#badge-path" textLength="498" lengthAdjust="spacing">Fill in the project form &#10022; Start a project &#10022; </textPath></text>
+            </svg>
+            <span class="badge-core" aria-hidden="true">
+              <svg class="badge-eye" viewBox="0 0 382 238" focusable="false"><use href="#eye"/></svg>
+              <span class="badge-arrow">&rarr;</span>
+            </span>
+            <span class="sr-only">Fill in the project form</span>
+          </a>
+        </div>
         <p class="contact-lede">Don&rsquo;t be shy. If you want to work together, or have a question about our services and films, we are ready to listen and answer.</p>
         <div class="contact-cols">
           <div><p class="tag">Write:</p><a class="big-link" href="mailto:anantabogacreativestudio@gmail.com?subject=Project%20enquiry">anantabogacreativestudio@gmail.com</a></div>
           <div><p class="tag">Visit:</p><p>Mojorejo, Kec. Junrejo<br>Kota Batu, Jawa Timur 65322</p><a class="pill" href="https://maps.app.goo.gl/mMN3CuisLAhA4bdY6" target="_blank" rel="noopener"><span>Get directions</span></a></div>
-          <div><p class="tag">Navigate:</p><nav class="foot-nav" aria-label="Footer"><a href="#about">About</a><a href="#work">Work</a><a href="#pricing">Packages</a></nav></div>
+          <div><p class="tag">Navigate:</p><nav class="foot-nav" aria-label="Footer"><a href="#about">About</a><a href="#work">Work</a><a href="#pricing">Packages</a><a href="our-team/">Team</a></nav></div>
+          <div><p class="tag">Follow:</p><!-- social:start --><ul class="socials"><li><a href="https://api.whatsapp.com/send?phone=6283824816190" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.6 19.4l1.1-3.4a8 8 0 1 1 3 2.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.3 8.2c.3-.5.9-.5 1.1 0l.6 1.4c.1.3 0 .6-.2.8l-.5.5c.6 1.2 1.6 2.2 2.8 2.8l.5-.5c.2-.2.5-.3.8-.2l1.4.6c.5.2.5.8 0 1.1-.7.5-1.5.8-2.3.6-2.3-.6-4.2-2.5-4.8-4.8-.2-.8.1-1.6.6-2.3z" fill="currentColor"/></svg><span><b>WhatsApp</b><span>+62 838 2481 6190</span></span></a></li><li><a href="https://www.instagram.com/anantaboga.cs" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.9" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg><span><b>Instagram</b><span>@anantaboga.cs</span></span></a></li><li><a href="https://www.tiktok.com/@anantaboga.cs" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 3.5v11.2a3.6 3.6 0 1 1-3.6-3.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M13.5 3.5c.4 2.6 2.3 4.6 5 4.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span><b>TikTok</b><span>@anantaboga.cs</span></span></a></li></ul><!-- social:end --></div>
         </div>
         <div class="map"><iframe src="https://maps.google.com/maps?q=Anantaboga+Creative+Studio,+Mojorejo,+Junrejo,+Kota+Batu,+Jawa+Timur+65322&amp;z=15&amp;output=embed" title="Map showing Anantaboga Creative Studio in Mojorejo, Kota Batu" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
       </div>
@@ -549,6 +366,17 @@
       </div>
     </section>
   </main>
+
+  <!-- terms:start (generated from data/packages.json) -->
+  <dialog class="terms" id="terms" aria-labelledby="terms-title">
+    <div class="terms-head">
+      <h3 id="terms-title">Terms <i>&amp;</i> conditions</h3>
+      <button class="terms-close" type="button" aria-label="Close terms">&times;</button>
+    </div>
+    <ol class="terms-list"><li>A <b>50% down payment</b> is required once we agree on the project.</li><li>The balance is due <b>by the day of the event</b> at the latest.</li><li>If the project is cancelled, a <b>cancellation fee of 75%</b> of the down payment applies.</li><li>Editing takes <b>5 working days</b> after the event.</li><li>Video revisions come in two kinds. <b>Major:</b> the music, the flow of the story and the length of the video. <b>Minor:</b> graphics and colour grading. Which kind a revision is can be flexible, depending on what the client asks for.</li><li>Files are delivered on <b>Google Drive</b>.</li><li>The Google Drive link is <b>deleted 2 weeks</b> after the final files are uploaded.</li><li><b>Prices are negotiable</b> and may change at any time.</li></ol>
+    <p class="terms-foot">Questions about any of these? <a href="start-a-project/">Ask us</a> before you book.</p>
+  </dialog>
+  <!-- terms:end -->
 
   <dialog class="player" id="player" aria-labelledby="player-title">
     <div class="player-bar">
@@ -561,7 +389,7 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="js/script.js?v=20261128d"></script>
-  <script src="js/site.js?v=20261128d"></script>
+  <script src="js/script.js?v=20261203e"></script>
+  <script src="js/site.js?v=20261203e"></script>
 </body>
 </html>

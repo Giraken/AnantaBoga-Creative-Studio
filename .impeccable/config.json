@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "createdAt": "2026-12-01T12:33:55.414Z",
+        "reason": "Brand font: css/site.css header cites the studio's brand guideline (Plus Jakarta Sans, Light to Extra Bold)"
+      }
+    ]
+  }
+}

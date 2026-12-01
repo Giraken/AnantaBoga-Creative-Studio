@@ -1,0 +1,59 @@
+{
+  "_note": "The crew, in lineup order. Portraits and standing figures are in image/team/. ROLE, BIO and SKILLS are still empty: fill them in, then run: python tools/build_pages.py",
+  "members": [
+    {
+      "slug": "mbah-azka",
+      "name": "Mbah Azka",
+      "role": "",
+      "bio": "",
+      "skills": [],
+      "photo": "team/portrait-mbah-azka.webp",
+      "figure": "team/figure-mbah-azka.webp"
+    },
+    {
+      "slug": "cak-ji",
+      "name": "Cak Ji",
+      "role": "",
+      "bio": "",
+      "skills": [],
+      "photo": "team/portrait-cak-ji.webp",
+      "figure": "team/figure-cak-ji.webp"
+    },
+    {
+      "slug": "mas-ali",
+      "name": "Mas Ali",
+      "role": "",
+      "bio": "",
+      "skills": [],
+      "photo": "team/portrait-mas-ali.webp",
+      "figure": "team/figure-mas-ali.webp"
+    },
+    {
+      "slug": "pak-yeng",
+      "name": "Pak Yeng",
+      "role": "",
+      "bio": "",
+      "skills": [],
+      "photo": "team/portrait-pak-yeng.webp",
+      "figure": "team/figure-pak-yeng.webp"
+    },
+    {
+      "slug": "dek-yuli",
+      "name": "Dek Yuli",
+      "role": "",
+      "bio": "",
+      "skills": [],
+      "photo": "team/portrait-dek-yuli.webp",
+      "figure": "team/figure-dek-yuli.webp"
+    },
+    {
+      "slug": "om-nopal",
+      "name": "Om Nopal",
+      "role": "",
+      "bio": "",
+      "skills": [],
+      "photo": "team/portrait-om-nopal.webp",
+      "figure": "team/figure-om-nopal.webp"
+    }
+  ]
+}

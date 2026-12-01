@@ -96,3 +96,22 @@ Earlier versions are kept in `old/`:
 
 The stylesheets and scripts are linked with `?v=YYYYMMDD` in `index.html`; change that number when you
 update them so browsers fetch the new copies instead of using cached ones.
+
+## Extra pages: Work, film pages and Team
+
+- `work/` lists all films (filter by kind; `work/?type=event` opens on one kind).
+- `work/<film>/` is one page per film: facts, the film from Google Drive, the brief, more of the same kind, previous and next.
+- `start-a-project/` has the project form. GitHub Pages has no server, so sending it opens the visitor's email app with the inquiry written out to anantabogacreativestudio@gmail.com.
+- `our-team/` is the whole crew; the homepage **Team** section shows the first four.
+
+These pages are generated. Edit the data, then rebuild:
+
+```
+python tools/build_pages.py
+```
+
+- `data/works.json`: the films (title, client, kind, year, Google Drive id, still under `image/`).
+- `data/testimonials.json`: the client quotes under Packages on the homepage (quote, name, role, and the film it is about). Still placeholders.
+- `data/team.json`: the crew (name, role, bio, skills, portrait under `image/team/`, 4:5). Still placeholders.
+
+The script rewrites `work/`, `our-team/` and the Team and client-quote sections of `index.html` (between the `team:` and `quotes:` start/end comments), so edit those through the data files, not by hand.
